@@ -1,0 +1,29 @@
+I'm Hung
+Student at UTT. Based in Vietnam <icon Vietnamese flag>
+A Flutter Application Developer
+
+
+Outside of technology, I enjoy football, traveling, and music, which help me stay creative, adaptable, and open to new experiences.
+
+
+My main skill: Dart - Flutter - Firebase - SQLite - BLoC - Rest API - Git
+
+What I Build:
+
+
+- (2025 - Present) - Key project: Toeic Tracker
+TOEIC Tracker is an AI-powered TOEIC learning application that stores user learning data and uses Mun AI to analyze performance and provide personalized recommendations for improving TOEIC scores. TOEIC Tracker also includes integrated practice tests and review features, helping users track progress and study more effectively.
+
+- (2025 - Present) - Resaurant Order System Improvement Project
+On Seat Order is a Restaurant Order System Improvement project that allows customers to scan QR codes and place orders directly at their tables. The system is designed to enhance the dining experience by reducing waiting time, simplifying the ordering process, improving service efficiency, and creating a more convenient and modern experience for users.
+
+- (2025) - Team Member - Scientific Research Project (Smart Parking Solution)
+Participated in a scientific research project on smart parking systems using AI models to detect parking spaces and vehicles, provide optimal parking guidance, reduce traffic congestion, and maximize parking area efficiency. Contributed to research, system optimization, and solution development for smarter urban parking management.
+
+- (2026) - Team Leader - Vision Verified Project
+Vision Verified AI is an AI-powered image verification and analysis project designed to detect whether an image is AI-generated, manipulated, edited, or potentially a deepfake. The system uses computer vision and AI-based analysis techniques to evaluate image authenticity, identify suspicious modifications, and improve digital media reliability. Key features include AI-generated image detection, deepfake analysis, image manipulation detection, and visual authenticity verification through an intuitive analysis workflow.
+
+My contact:
+Gmail: hunghoang00a@gmail.com 
+github: github.com/hungdaden
+linkedIn: https://www.linkedin.com/in/hungdaden 

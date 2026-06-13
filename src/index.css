@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700;800&display=swap');
+
+:root {
+  --bg-space: #070310;
+  --bg-deep: #030108;
+  --accent-cyan: #00f0ff;
+  --accent-purple: #b026ff;
+  --text-main: #ffffff;
+  --text-muted: #a09eb5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-space);
+  color: var(--text-main);
+  font-family: 'Nunito', sans-serif;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+/* Canvas Container */
+#canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none; /* Let HTML layers receive clicks where needed */
+}
+
+/* Make sure canvas intercepts pointer events where we want 3D interactions */
+#canvas-container canvas {
+  pointer-events: auto;
+}
+
+/* HTML Overlay */
+#ui-layer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  pointer-events: none; /* Pass clicks through by default */
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 0.5rem 4rem;
+  z-index: 100;
+  pointer-events: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 5, 20, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.nav-brand {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.nav-brand:hover {
+  text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px var(--accent-cyan);
+  transform: scale(1.05);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 10px var(--accent-cyan);
+  transform: translateY(-2px);
+}
+
+.section {
+  height: 100vh;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 10%;
+  pointer-events: auto; /* Re-enable clicks for section content */
+}
+
+.hero-section {
+  align-items: flex-start;
+}
+
+h1, h2, h3 {
+  font-family: 'Fredoka', sans-serif;
+  letter-spacing: 1px;
+}
+
+.title {
+  font-size: 5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-shadow: 4px 4px 0px rgba(0,0,0,0.8);
+  color: #ffffff;
+}
+
+.subtitle {
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin-bottom: 3rem;
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.8);
+}
+
+.info-block {
+  margin-bottom: 4rem;
+  max-width: 600px;
+}
+
+.info-title {
+  font-size: 2rem;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  font-family: 'Fredoka', sans-serif;
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.8);
+}
+
+.info-text {
+  font-size: 1.4rem;
+  line-height: 1.8;
+  color: #fff;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+}
+
+.waving-flag {
+  display: inline-block;
+  width: 32px;
+  height: 22px;
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Vietnam.svg");
+  background-size: cover;
+  background-position: center;
+  margin-left: 10px;
+  vertical-align: middle;
+  position: relative;
+  transform-origin: center left;
+  animation: flap 1.2s infinite ease-in-out alternate;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* Moving shadow gradient to simulate fabric ripples */
+.waving-flag::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(
+    90deg, 
+    rgba(0,0,0,0.1) 0%, 
+    rgba(255,255,255,0.2) 25%, 
+    rgba(0,0,0,0.1) 50%, 
+    rgba(255,255,255,0.2) 75%, 
+    rgba(0,0,0,0.1) 100%
+  );
+  background-size: 200% 100%;
+  animation: ripple 1.2s infinite linear;
+  pointer-events: none;
+}
+
+@keyframes flap {
+  0% { transform: perspective(200px) rotateY(-10deg) skewY(-2deg); }
+  100% { transform: perspective(200px) rotateY(15deg) skewY(2deg); }
+}
+
+@keyframes ripple {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.skill-tag {
+  background: rgba(10, 5, 20, 0.6);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 99px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  border: 2px solid var(--skill-color);
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.5);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  display: inline-block;
+}
+
+.skill-tag:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: var(--skill-color);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5), 0 0 15px var(--skill-color);
+  color: #fff;
+  text-shadow: 0 0 5px rgba(255,255,255,0.8);
+}
+
+.projects-section {
+  align-items: flex-start;
+}
+
+.project-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 2.5rem;
+  max-width: 700px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s, border-color 0.3s, background 0.3s;
+  z-index: 1;
+}
+
+.project-card:hover {
+  transform: translateX(10px);
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.project-title {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+  color: white;
+}
+
+.project-date {
+  color: var(--accent-cyan);
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+}
+
+.project-desc {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Layout utilities for 3D alignment */
+.right-align {
+  align-self: flex-end;
+  text-align: right;
+}
+
+.right-align .project-card:hover {
+  transform: translateX(-10px);
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+}
